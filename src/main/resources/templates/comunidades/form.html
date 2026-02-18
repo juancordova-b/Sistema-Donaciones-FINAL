@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Comunidad</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: header"></div>
+<div class="container">
+  <h2>Comunidad</h2>
+  <form th:action="@{/comunidades}" th:object="${comunidad}" method="post">
+    <input type="hidden" th:field="*{idComunidad}">
+
+    <label>Nombre</label>
+    <input type="text" th:field="*{nombre}" required>
+
+    <label>Ubicacion</label>
+    <input type="text" th:field="*{ubicacion}">
+
+    <label>Descripcion</label>
+    <textarea th:field="*{descripcion}"></textarea>
+
+    <label>Cantidad Beneficiarios</label>
+    <input type="number" th:field="*{cantidadBeneficiarios}">
+
+    <label>Pais</label>
+    <select th:field="*{pais.idPais}" required>
+      <option value="" disabled>Seleccione</option>
+      <option th:each="p : ${paises}" th:value="${p.idPais}" th:text="${p.nombre}"></option>
+    </select>
+
+    <button type="submit">Guardar</button>
+    <a class="btn btn-secondary" th:href="@{/comunidades}">Cancelar</a>
+  </form>
+</div>
+</body>
+</html>

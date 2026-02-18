@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Detalle Donacion</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: header"></div>
+<div class="container">
+  <h2>Detalle de Donacion</h2>
+  <form th:action="@{/detalles-donacion}" th:object="${detalle}" method="post">
+    <input type="hidden" th:field="*{idDetalleDonacion}">
+
+    <label>Donacion</label>
+    <select th:field="*{donacion.idDonacion}" required>
+      <option value="" disabled>Seleccione</option>
+      <option th:each="d : ${donaciones}" th:value="${d.idDonacion}" th:text="${d.idDonacion}"></option>
+    </select>
+
+    <label>Recurso</label>
+    <select th:field="*{recurso.idRecurso}" required>
+      <option value="" disabled>Seleccione</option>
+      <option th:each="r : ${recursos}" th:value="${r.idRecurso}" th:text="${r.nombre}"></option>
+    </select>
+
+    <label>Cantidad</label>
+    <input type="number" th:field="*{cantidad}" required>
+
+    <label>Observaciones</label>
+    <textarea th:field="*{observaciones}"></textarea>
+
+    <button type="submit">Guardar</button>
+    <a class="btn btn-secondary" th:href="@{/detalles-donacion}">Cancelar</a>
+  </form>
+</div>
+</body>
+</html>

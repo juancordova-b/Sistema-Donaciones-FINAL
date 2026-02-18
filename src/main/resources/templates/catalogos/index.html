@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Catalogos</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: header"></div>
+<div class="container">
+  <h2>Catalogos</h2>
+  <ul>
+    <li><a th:href="@{/paises}">Paises</a></li>
+    <li><a th:href="@{/estados-entrega}">Estados de Entrega</a></li>
+    <li><a th:href="@{/categorias-recursos}">Categorias de Recursos</a></li>
+    <li><a th:href="@{/roles}">Roles de Usuario</a></li>
+    <li><a th:href="@{/auditoria}">Auditoria</a></li>
+  </ul>
+</div>
+</body>
+</html>

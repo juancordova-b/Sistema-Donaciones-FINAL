@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Paises</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: header"></div>
+<div class="container">
+  <h2>Paises</h2>
+  <a class="btn" th:href="@{/paises/nuevo}">Nuevo Pais</a>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="p : ${paises}">
+        <td th:text="${p.idPais}"></td>
+        <td th:text="${p.nombre}"></td>
+        <td class="actions">
+          <a class="btn" th:href="@{/paises/editar/{id}(id=${p.idPais})}">Editar</a>
+          <form th:action="@{/paises/eliminar/{id}(id=${p.idPais})}" method="post" style="display:inline">
+            <button type="submit" class="btn-secondary">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Campania</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments_public :: publicHeader}"></div>
+<div class="container">
+  <div class="card">
+    <span class="badge" th:text="${campania.estado}"></span>
+    <h2 th:text="${campania.nombre}"></h2>
+    <p th:text="${campania.descripcion}"></p>
+    <p><strong>Inicio:</strong> <span th:text="${campania.fechaInicio}"></span></p>
+    <p><strong>Fin:</strong> <span th:text="${campania.fechaFin}"></span></p>
+    <a class="btn" th:href="@{/register}">Quiero Donar</a>
+    <a class="btn btn-secondary" th:href="@{/campanias-public}">Volver</a>
+  </div>
+</div>
+<div class="footer">Sistema de Gestion de Donaciones</div>
+</body>
+</html>

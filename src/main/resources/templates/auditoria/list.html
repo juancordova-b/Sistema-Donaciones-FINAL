@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Auditoria</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: header"></div>
+<div class="container">
+  <h2>Auditoria</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Usuario</th>
+        <th>Accion</th>
+        <th>Tabla</th>
+        <th>Fecha</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="a : ${auditorias}">
+        <td th:text="${a.idAuditoria}"></td>
+        <td th:text="${a.usuario != null ? a.usuario.usuario : ''}"></td>
+        <td th:text="${a.accion}"></td>
+        <td th:text="${a.tablaAfectada}"></td>
+        <td th:text="${a.fecha}"></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Entregas</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: header"></div>
+<div class="container">
+  <h2>Entregas</h2>
+  <a class="btn" th:href="@{/entregas/nuevo}">Nueva Entrega</a>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Donacion</th>
+        <th>Comunidad</th>
+        <th>Estado</th>
+        <th>Programada</th>
+        <th>Entregada</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="e : ${entregas}">
+        <td th:text="${e.idEntrega}"></td>
+        <td th:text="${e.donacion != null ? e.donacion.idDonacion : ''}"></td>
+        <td th:text="${e.comunidad != null ? e.comunidad.nombre : ''}"></td>
+        <td th:text="${e.estadoEntrega != null ? e.estadoEntrega.descripcion : ''}"></td>
+        <td th:text="${e.fechaProgramada}"></td>
+        <td th:text="${e.fechaEntrega}"></td>
+        <td class="actions">
+          <a class="btn" th:href="@{/entregas/editar/{id}(id=${e.idEntrega})}">Editar</a>
+          <form th:action="@{/entregas/eliminar/{id}(id=${e.idEntrega})}" method="post" style="display:inline">
+            <button type="submit" class="btn-secondary">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

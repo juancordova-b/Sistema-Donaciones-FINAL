@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Formulario Donante - Sistema Donaciones</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="admin-layout">
+        <div th:replace="~{fragments :: adminSidebar}"></div>
+        <div class="admin-main">
+            <div th:replace="~{fragments :: adminTopbar}"></div>
+
+            <div class="admin-content">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 th:text="${donante.idDonante != null ? 'Editar Donante' : 'Nuevo Donante'}">Donante</h2>
+                    <a class="btn btn-secondary" th:href="@{/donantes}">
+                        <i class="ri-arrow-left-line"></i> Cancelar
+                    </a>
+                </div>
+
+                <div class="card" style="max-width: 800px; margin: 0 auto;">
+                    <form th:action="@{/donantes}" th:object="${donante}" method="post">
+                        <input type="hidden" th:field="*{idDonante}">
+
+                        <h3 class="text-sm font-semibold text-slate-400 uppercase mb-4">Informacion Principal</h3>
+                        <div class="grid-3 mb-4" style="grid-template-columns: 1fr 1fr;">
+                            <div class="form-group">
+                                <label>Nombre Completo / Razon Social</label>
+                                <div class="flex items-center">
+                                    <input type="text" th:field="*{nombre}" required placeholder="Nombre del donante">
+                                </div>
+                                <div class="error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Tipo de Donante</label>
+                                <select th:field="*{tipoDonante}" required>
+                                    <option value="" disabled>Seleccione...</option>
+                                    <option value="Persona">Persona Individual</option>
+                                    <option value="Institucion">Institucion / Empresa</option>
+                                </select>
+                                <div class="error" th:if="${#fields.hasErrors('tipoDonante')}"
+                                    th:errors="*{tipoDonante}"></div>
+                            </div>
+                        </div>
+
+                        <h3 class="text-sm font-semibold text-slate-400 uppercase mb-4 mt-6">Contacto y Ubicacion</h3>
+                        <div class="grid-3 mb-4" style="grid-template-columns: 1fr 1fr;">
+                            <div class="form-group">
+                                <label>Correo Electronico</label>
+                                <input type="email" th:field="*{email}" placeholder="ejemplo@correo.com">
+                                <div class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Telefono</label>
+                                <input type="text" th:field="*{telefono}" placeholder="+502 0000 0000">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Direccion</label>
+                            <input type="text" th:field="*{direccion}" placeholder="Direccion completa">
+                        </div>
+
+                        <div class="grid-3 mb-4" style="grid-template-columns: 1fr 1fr;">
+                            <div class="form-group">
+                                <label>Pais de Origen</label>
+                                <select th:field="*{pais.idPais}" required>
+                                    <option value="" disabled>Seleccione Pais...</option>
+                                    <option th:each="p : ${paises}" th:value="${p.idPais}" th:text="${p.nombre}">
+                                    </option>
+                                </select>
+                                <div class="error" th:if="${#fields.hasErrors('pais')}" th:errors="*{pais}"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Fecha Registro</label>
+                                <input type="date" th:field="*{fechaRegistro}">
+                                <div class="error" th:if="${#fields.hasErrors('fechaRegistro')}"
+                                    th:errors="*{fechaRegistro}"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Estado</label>
+                            <select th:field="*{estado}">
+                                <option th:value="true">Activo</option>
+                                <option th:value="false">Inactivo</option>
+                            </select>
+                        </div>
+
+                        <div class="flex justify-between items-center mt-4 pt-4"
+                            style="border-top: 1px solid var(--slate-100);">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="ri-save-line"></i> Guardar Donante
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelector('.sidebar-toggle')?.addEventListener('click', () => {
+            document.querySelector('.sidebar').classList.toggle('open');
+        });
+    </script>
+</body>
+
+</html>

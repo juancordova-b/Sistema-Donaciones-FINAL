@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Entrega</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: header"></div>
+<div class="container">
+  <h2>Entrega</h2>
+  <form th:action="@{/entregas}" th:object="${entrega}" method="post">
+    <input type="hidden" th:field="*{idEntrega}">
+
+    <label>Donacion</label>
+    <select th:field="*{donacion.idDonacion}" required>
+      <option value="" disabled>Seleccione</option>
+      <option th:each="d : ${donaciones}" th:value="${d.idDonacion}" th:text="${d.idDonacion}"></option>
+    </select>
+
+    <label>Comunidad</label>
+    <select th:field="*{comunidad.idComunidad}" required>
+      <option value="" disabled>Seleccione</option>
+      <option th:each="c : ${comunidades}" th:value="${c.idComunidad}" th:text="${c.nombre}"></option>
+    </select>
+
+    <label>Estado</label>
+    <select th:field="*{estadoEntrega.idEstadoEntrega}" required>
+      <option value="" disabled>Seleccione</option>
+      <option th:each="e : ${estados}" th:value="${e.idEstadoEntrega}" th:text="${e.descripcion}"></option>
+    </select>
+
+    <label>Fecha Programada</label>
+    <input type="date" th:field="*{fechaProgramada}">
+
+    <label>Fecha Entrega</label>
+    <input type="date" th:field="*{fechaEntrega}">
+
+    <label>Observaciones</label>
+    <textarea th:field="*{observaciones}"></textarea>
+
+    <label>Voluntarios</label>
+    <select name="voluntarioIds" multiple size="5">
+      <option th:each="v : ${voluntarios}" th:value="${v.idVoluntario}" th:text="${v.nombre}"
+              th:selected="${entrega.voluntarios != null and entrega.voluntarios.contains(v)}"></option>
+    </select>
+
+    <button type="submit">Guardar</button>
+    <a class="btn btn-secondary" th:href="@{/entregas}">Cancelar</a>
+  </form>
+</div>
+</body>
+</html>

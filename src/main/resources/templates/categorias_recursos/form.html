@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Categoria</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: header"></div>
+<div class="container">
+  <h2>Categoria de Recurso</h2>
+  <form th:action="@{/categorias-recursos}" th:object="${categoria}" method="post">
+    <input type="hidden" th:field="*{idCategoriaRecurso}">
+
+    <label>Nombre</label>
+    <input type="text" th:field="*{nombre}" required>
+
+    <label>Descripcion</label>
+    <textarea th:field="*{descripcion}"></textarea>
+
+    <button type="submit">Guardar</button>
+    <a class="btn btn-secondary" th:href="@{/categorias-recursos}">Cancelar</a>
+  </form>
+</div>
+</body>
+</html>

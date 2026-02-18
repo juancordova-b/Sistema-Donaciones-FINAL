@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Campaas - Sistema Donaciones</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="admin-layout">
+        <div th:replace="~{fragments :: adminSidebar}"></div>
+        <div class="admin-main">
+            <div th:replace="~{fragments :: adminTopbar}"></div>
+
+            <div class="admin-content">
+                <div class="card">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2>Listado de Campanas</h2>
+                        <div class="flex gap-2">
+                            <input type="text" id="searchInput" placeholder="Buscar por nombre..."
+                                style="padding: 0.5rem; border: 1px solid var(--slate-300); border-radius: var(--radius-md); width: 250px;">
+                            <a th:href="@{/campanias/nuevo}" class="btn btn-primary"><i class="ri-add-line"></i> Nueva
+                                Campana</a>
+                        </div>
+                    </div>
+
+                    <div th:if="${campanias.empty}" class="text-center py-8">
+                        <div style="font-size: 3rem; color: var(--slate-300); margin-bottom: 1rem;"><i
+                                class="ri-folder-open-line"></i></div>
+                        <p>No hay campanas registradas.</p>
+                    </div>
+
+                    <div class="table-responsive" th:unless="${campanias.empty}">
+                        <table class="table" id="campaniasTable">
+                            <thead>
+                                <tr>
+                                    <th width="50">ID</th>
+                                    <th>Nombre</th>
+                                    <th>Estado</th>
+                                    <th>Inicio</th>
+                                    <th>Fin</th>
+                                    <th class="text-right">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="c : ${campanias}">
+                                    <td class="text-center" th:text="${c.idCampania}"></td>
+                                    <td>
+                                        <div class="flex items-center gap-2">
+                                            <div
+                                                style="width: 32px; height: 32px; background: var(--slate-100); border-radius: 6px; display: flex; align-items: center; justify-content: center; color: var(--slate-500);">
+                                                <i class="ri-flag-line"></i>
+                                            </div>
+                                            <span th:text="${c.nombre}" style="font-weight: 500;"></span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge"
+                                            th:classappend="${c.estado == 'Activa' ? ' estado-activa' : c.estado == 'Pausada' ? ' estado-pausada' : c.estado == 'Finalizada' ? ' estado-finalizada' : ' estado-cancelada'}"
+                                            th:text="${c.estado}"></span>
+                                    </td>
+                                    <td th:text="${c.fechaInicio}"></td>
+                                    <td th:text="${c.fechaFin}"></td>
+                                    <td class="text-right">
+                                        <div class="flex justify-end gap-2">
+                                            <a class="btn btn-secondary" style="padding: 0.4rem 0.8rem;"
+                                                th:href="@{/campanias/editar/{id}(id=${c.idCampania})}" title="Editar">
+                                                <i class="ri-edit-line"></i>
+                                            </a>
+                                            <form th:action="@{/campanias/eliminar/{id}(id=${c.idCampania})}"
+                                                method="post" style="display:inline"
+                                                onsubmit="return confirm('Estas seguro de eliminar esta campaa?');">
+                                                <button type="submit" class="btn btn-danger"
+                                                    style="padding: 0.4rem 0.8rem;" title="Eliminar">
+                                                    <i class="ri-delete-bin-line"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr th:if="${#lists.isEmpty(campanias)}">
+                                    <td colspan="6" class="text-center" style="padding: 3rem;">
+                                        <div class="flex flex-col items-center gap-2 text-slate-400">
+                                            <i class="ri-inbox-line" style="font-size: 2rem;"></i>
+                                            <span>No hay campaas registradas</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('searchInput').addEventListener('keyup', function () {
+            let filter = this.value.toLowerCase();
+            let rows = document.querySelectorAll('#campaniasTable tbody tr');
+
+            rows.forEach(row => {
+                let text = row.textContent.toLowerCase();
+                row.style.display = text.includes(filter) ? '' : 'none';
+            });
+        });
+    </script>
+
+    <script>
+        document.querySelector('.sidebar-toggle')?.addEventListener('click', () => {
+            document.querySelector('.sidebar').classList.toggle('open');
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body>
+  <div th:fragment="adminSidebar">
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <i class="ri-heart-pulse-fill"></i>
+          <span>Donaciones</span>
+        </div>
+      </div>
+      <div class="sidebar-nav">
+        <a th:href="@{/admin}" class="nav-item" th:classappend="${currentUri == '/admin' ? 'active' : ''}">
+          <i class="ri-dashboard-line"></i> <span>Dashboard</span>
+        </a>
+        <a th:href="@{/campanias}" class="nav-item"
+          th:classappend="${currentUri.startsWith('/campanias') ? 'active' : ''}">
+          <i class="ri-flag-line"></i> <span>Campanias</span>
+        </a>
+        <a th:href="@{/donantes}" class="nav-item"
+          th:classappend="${currentUri.startsWith('/donantes') ? 'active' : ''}">
+          <i class="ri-user-heart-line"></i> <span>Donantes</span>
+        </a>
+        <a th:href="@{/donaciones}" class="nav-item"
+          th:classappend="${currentUri.startsWith('/donaciones') ? 'active' : ''}">
+          <i class="ri-hand-heart-line"></i> <span>Donaciones</span>
+        </a>
+        <a th:href="@{/entregas}" class="nav-item"
+          th:classappend="${currentUri.startsWith('/entregas') ? 'active' : ''}">
+          <i class="ri-truck-line"></i> <span>Entregas</span>
+        </a>
+        <a th:href="@{/comunidades}" class="nav-item"
+          th:classappend="${currentUri.startsWith('/comunidades') ? 'active' : ''}">
+          <i class="ri-community-line"></i> <span>Comunidades</span>
+        </a>
+        <a th:href="@{/recursos}" class="nav-item"
+          th:classappend="${currentUri.startsWith('/recursos') ? 'active' : ''}">
+          <i class="ri-box-3-line"></i> <span>Recursos</span>
+        </a>
+        <a th:href="@{/voluntarios}" class="nav-item"
+          th:classappend="${currentUri.startsWith('/voluntarios') ? 'active' : ''}">
+          <i class="ri-team-line"></i> <span>Voluntarios</span>
+        </a>
+        <a th:href="@{/usuarios}" class="nav-item"
+          th:classappend="${currentUri.startsWith('/usuarios') ? 'active' : ''}">
+          <i class="ri-user-settings-line"></i> <span>Usuarios</span>
+        </a>
+        <a th:href="@{/catalogos}" class="nav-item"
+          th:classappend="${currentUri.startsWith('/catalogos') ? 'active' : ''}">
+          <i class="ri-list-settings-line"></i> <span>Catalogos</span>
+        </a>
+      </div>
+    </div>
+    <div style="margin-top:auto; padding:1.5rem; display: flex; flex-direction: column; gap: 0.5rem;">
+      <a class="nav-item" th:href="@{/}" style="color: var(--primary-300);"><i class="ri-home-4-line"></i><span>Ir al
+          Inicio</span></a>
+      <a class="nav-item" th:href="@{/logout}" style="color: #ef4444; background: rgba(239, 68, 68, 0.1);"><i
+          class="ri-logout-box-line"></i><span>Cerrar Sesion</span></a>
+    </div>
+  </div>
+
+  <div th:fragment="adminTopbar">
+    <div class="topbar">
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <button class="btn btn-secondary" onclick="document.querySelector('.sidebar').classList.toggle('open')"
+          style="padding:0.5rem;">Menu</button>
+        <strong>Panel de Administracion</strong>
+      </div>
+      <div>Sesion activa</div>
+    </div>
+  </div>
+</body>
+
+</html>

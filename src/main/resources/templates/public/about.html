@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <title>Sobre Nosotros - Sistema Donaciones</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  <style>
+    .about-hero {
+      background: linear-gradient(135deg, var(--slate-900), var(--primary-900));
+      padding: 5rem 0;
+      color: white;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-hero::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .mission-card {
+      background: white;
+      padding: 2rem;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      height: 100%;
+    }
+
+    .team-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: var(--slate-200);
+      margin: 0 auto 1rem;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: var(--slate-400);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div th:replace="~{fragments_public :: publicHeader}"></div>
+
+  <div class="about-hero">
+    <div class="container" style="position: relative; z-index: 10;">
+      <span class="badge success mb-4" style="background: rgba(16, 185, 129, 0.2); color: #6ee7b7;">Nuestra
+        Historia</span>
+      <h1 style="font-size: 3.5rem; margin-bottom: 1.5rem; color: white;">Transparencia y Solidez</h1>
+      <p style="font-size: 1.25rem; max-width: 700px; margin: 0 auto; color: var(--slate-300);">
+        Nacimos con la mision de conectar a quienes pueden ayudar con quienes mas lo necesitan,
+        garantizando que cada donacion llegue a su destino con total integridad.
+      </p>
+    </div>
+  </div>
+
+  <div class="container section" style="margin: 4rem auto;">
+    <div class="grid-3">
+      <div class="mission-card">
+        <div
+          style="width: 60px; height: 60px; background: var(--primary-100); color: var(--primary-600); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+          <i class="ri-flag-fill" style="font-size: 1.75rem;"></i>
+        </div>
+        <h3>Mision</h3>
+        <p style="color: var(--slate-600);">Facilitar la ayuda humanitaria mediante una plataforma tecnologica que
+          elimine barreras y asegure la confianza.</p>
+      </div>
+      <div class="mission-card">
+        <div
+          style="width: 60px; height: 60px; background: var(--primary-100); color: var(--primary-600); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+          <i class="ri-eye-fill" style="font-size: 1.75rem;"></i>
+        </div>
+        <h3>Vision</h3>
+        <p style="color: var(--slate-600);">Ser la red de donaciones mas confiable y transparente de la region,
+          impactando positivamente a millones de vidas.</p>
+      </div>
+      <div class="mission-card">
+        <div
+          style="width: 60px; height: 60px; background: var(--primary-100); color: var(--primary-600); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+          <i class="ri-shake-hands-fill" style="font-size: 1.75rem;"></i>
+        </div>
+        <h3>Valores</h3>
+        <p style="color: var(--slate-600);">Integridad, Empatia, Innovacion y Transparencia son los pilares que guian
+          cada una de nuestras acciones.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="background: var(--slate-50); padding: 4rem 0;">
+    <div class="container text-center">
+      <h2 style="margin-bottom: 3rem;">Nuestro Equipo</h2>
+      <div class="grid-3">
+        <div class="card text-center">
+          <div class="team-avatar"><i class="ri-user-3-line"></i></div>
+          <h3>Ana Martinez</h3>
+          <span class="badge neutral">Directora Ejecutiva</span>
+          <p class="mt-4 text-sm">Lider con 10 aos de experiencia en ONGs internacionales.</p>
+        </div>
+        <div class="card text-center">
+          <div class="team-avatar"><i class="ri-user-settings-line"></i></div>
+          <h3>Carlos Ruiz</h3>
+          <span class="badge neutral">Director de Operaciones</span>
+          <p class="mt-4 text-sm">Experto en logistica y gestion de recursos humanitarios.</p>
+        </div>
+        <div class="card text-center">
+          <div class="team-avatar"><i class="ri-computer-line"></i></div>
+          <h3>Sofia Lee</h3>
+          <span class="badge neutral">Jefa de Tecnologia</span>
+          <p class="mt-4 text-sm">Ingeniera apasionada por el uso de tecnologias para el bien social.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer" style="padding: 2rem 0; text-align: center; color: var(--slate-500); background: white;">
+    <div class="container">
+      <p> 2024 Sistema de Gestion de Donaciones. Juntos hacemos la diferencia.</p>
+    </div>
+  </div>
+
+</body>
+
+</html>

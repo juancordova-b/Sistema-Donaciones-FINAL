@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Estado Entrega</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: header"></div>
+<div class="container">
+  <h2>Estado de Entrega</h2>
+  <form th:action="@{/estados-entrega}" th:object="${estado}" method="post">
+    <input type="hidden" th:field="*{idEstadoEntrega}">
+
+    <label>Descripcion</label>
+    <input type="text" th:field="*{descripcion}" required>
+
+    <button type="submit">Guardar</button>
+    <a class="btn btn-secondary" th:href="@{/estados-entrega}">Cancelar</a>
+  </form>
+</div>
+</body>
+</html>

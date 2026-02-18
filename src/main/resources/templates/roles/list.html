@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Roles</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: header"></div>
+<div class="container">
+  <h2>Roles de Usuario</h2>
+  <a class="btn" th:href="@{/roles/nuevo}">Nuevo Rol</a>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="r : ${roles}">
+        <td th:text="${r.idRol}"></td>
+        <td th:text="${r.nombre}"></td>
+        <td class="actions">
+          <a class="btn" th:href="@{/roles/editar/{id}(id=${r.idRol})}">Editar</a>
+          <form th:action="@{/roles/eliminar/{id}(id=${r.idRol})}" method="post" style="display:inline">
+            <button type="submit" class="btn-secondary">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

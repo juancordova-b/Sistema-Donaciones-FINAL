@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Donantes - Sistema Donaciones</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="admin-layout">
+        <div th:replace="~{fragments :: adminSidebar}"></div>
+        <div class="admin-main">
+            <div th:replace="~{fragments :: adminTopbar}"></div>
+
+            <div class="admin-content">
+                <div class="card">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2>Listado de Donantes</h2>
+                        <div class="flex gap-2">
+                            <input type="text" id="searchInput" placeholder="Buscar donante..."
+                                style="padding: 0.5rem; border: 1px solid var(--slate-300); border-radius: var(--radius-md); width: 250px;">
+                            <a th:href="@{/donantes/nuevo}" class="btn btn-primary"><i class="ri-user-add-line"></i>
+                                Nuevo Donante</a>
+                        </div>
+                    </div>
+
+                    <div th:if="${donantes.empty}" class="text-center py-8">
+                        <div style="font-size: 3rem; color: var(--slate-300); margin-bottom: 1rem;"><i
+                                class="ri-user-unfollow-line"></i></div>
+                        <p>No hay donantes registrados.</p>
+                    </div>
+
+                    <div class="table-responsive" th:unless="${donantes.empty}">
+                        <table class="table" id="donantesTable">
+                            <thead>
+                                <tr>
+                                    <th width="50">ID</th>
+                                    <th>Nombre</th>
+                                    <th>Tipo</th>
+                                    <th>Pais</th>
+                                    <th>Fecha Registro</th>
+                                    <th>Estado</th>
+                                    <th class="text-right">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="d : ${donantes}">
+                                    <td class="text-center" th:text="${d.idDonante}"></td>
+                                    <td>
+                                        <div class="flex items-center gap-2">
+                                            <div
+                                                style="width: 32px; height: 32px; background: var(--primary-50); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-600);">
+                                                <i
+                                                    th:class="${d.tipoDonante == 'Institucion' ? 'ri-building-line' : 'ri-user-smile-line'}"></i>
+                                            </div>
+                                            <span th:text="${d.nombre}" style="font-weight: 500;"></span>
+                                        </div>
+                                    </td>
+                                    <td th:text="${d.tipoDonante}"></td>
+                                    <td>
+                                        <div class="flex items-center gap-1">
+                                            <i class="ri-earth-line text-slate-400"></i>
+                                            <span th:text="${d.pais != null ? d.pais.nombre : ''}"></span>
+                                        </div>
+                                    </td>
+                                    <td th:text="${d.fechaRegistro}"></td>
+                                    <td>
+                                        <span class="badge" th:classappend="${d.estado ? 'success' : 'neutral'}">
+                                            <i
+                                                th:class="${d.estado ? 'ri-checkbox-circle-line' : 'ri-indeterminate-circle-line'}"></i>
+                                            <span th:text="${d.estado ? 'Activo' : 'Inactivo'}"></span>
+                                        </span>
+                                    </td>
+                                    <td class="text-right">
+                                        <div class="flex justify-end gap-2">
+                                            <a class="btn btn-secondary" style="padding: 0.4rem 0.8rem;"
+                                                th:href="@{/donantes/editar/{id}(id=${d.idDonante})}" title="Editar">
+                                                <i class="ri-edit-line"></i>
+                                            </a>
+                                            <form th:action="@{/donantes/eliminar/{id}(id=${d.idDonante})}"
+                                                method="post" style="display:inline"
+                                                onsubmit="return confirm('Estas seguro de eliminar este donante?');">
+                                                <button type="submit" class="btn btn-danger"
+                                                    style="padding: 0.4rem 0.8rem;" title="Eliminar">
+                                                    <i class="ri-delete-bin-line"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr th:if="${#lists.isEmpty(donantes)}">
+                                    <td colspan="7" class="text-center" style="padding: 3rem;">
+                                        <div class="flex flex-col items-center gap-2 text-slate-400">
+                                            <i class="ri-group-line" style="font-size: 2rem;"></i>
+                                            <span>No hay donantes registrados</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('searchInput').addEventListener('keyup', function () {
+            let filter = this.value.toLowerCase();
+            let rows = document.querySelectorAll('#donantesTable tbody tr');
+
+            rows.forEach(row => {
+                let text = row.textContent.toLowerCase();
+                row.style.display = text.includes(filter) ? '' : 'none';
+            });
+        });
+    </script>
+    <script>
+        document.querySelector('.sidebar-toggle')?.addEventListener('click', () => {
+            document.querySelector('.sidebar').classList.toggle('open');
+        });
+    </script>
+</body>
+
+</html>

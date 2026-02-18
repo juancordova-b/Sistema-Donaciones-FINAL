@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: header"></div>
+<div class="container">
+  <h2>Dashboard</h2>
+  <p>Resumen rapido:</p>
+  <ul>
+    <li>Total de donantes: <strong th:text="${totalDonantes}"></strong></li>
+    <li>Total de campanias: <strong th:text="${totalCampanias}"></strong></li>
+  </ul>
+</div>
+</body>
+</html>

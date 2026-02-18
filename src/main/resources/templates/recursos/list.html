@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Recursos</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: header"></div>
+<div class="container">
+  <h2>Recursos Donados</h2>
+  <a class="btn" th:href="@{/recursos/nuevo}">Nuevo Recurso</a>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Categoria</th>
+        <th>Unidad</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="r : ${recursos}">
+        <td th:text="${r.idRecurso}"></td>
+        <td th:text="${r.nombre}"></td>
+        <td th:text="${r.categoria != null ? r.categoria.nombre : ''}"></td>
+        <td th:text="${r.unidadMedida}"></td>
+        <td class="actions">
+          <a class="btn" th:href="@{/recursos/editar/{id}(id=${r.idRecurso})}">Editar</a>
+          <form th:action="@{/recursos/eliminar/{id}(id=${r.idRecurso})}" method="post" style="display:inline">
+            <button type="submit" class="btn-secondary">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

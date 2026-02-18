@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Sistema de Donaciones - Inicio</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <div th:replace="~{fragments_public :: publicHeader}"></div>
+
+    <div class="video-hero">
+        <div class="container hero-content">
+            <span class="badge success mb-4"
+                style="background: rgba(16, 185, 129, 0.2); color: #065f46; font-size: 0.9rem;">
+                <i class="ri-shield-check-fill"></i> Plataforma Oficial y Segura
+            </span>
+            <h1 class="hero-title">Ayuda Transparente,<br>Impacto Real</h1>
+            <p class="hero-text">
+                Conectamos corazones solidarios con comunidades que lo necesitan.
+                Gestiona tus donaciones con total trazabilidad y seguridad garantizada.
+            </p>
+            <div class="flex gap-4" style="flex-wrap: wrap;">
+                <a class="btn btn-primary" th:href="@{/campanias-public}"
+                    style="padding: 1rem 2rem; font-size: 1.1rem;">
+                    <i class="ri-heart-pulse-fill"></i> Quiero Ayudar
+                </a>
+                <a class="btn btn-secondary" th:href="@{/about}" style="padding: 1rem 2rem; font-size: 1.1rem;">
+                    <i class="ri-team-line"></i> Conocenos
+                </a>
+            </div>
+
+            <!-- Stats Overlay -->
+            <div class="grid-3 mt-4" style="margin-top: 5rem;">
+                <div class="card"
+                    style="background: rgba(255,255,255,0.9); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.5);">
+                    <div class="flex items-center gap-4">
+                        <div
+                            style="padding: 1rem; background: var(--primary-50); border-radius: 12px; color: var(--primary-600);">
+                            <i class="ri-user-smile-line" style="font-size: 2rem;"></i>
+                        </div>
+                        <div>
+                            <strong style="font-size: 1.75rem; display: block; line-height: 1;"
+                                th:text="${totalDonantes}">0</strong>
+                            <span class="text-sm text-slate-500">Donantes Activos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card"
+                    style="background: rgba(255,255,255,0.9); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.5);">
+                    <div class="flex items-center gap-4">
+                        <div
+                            style="padding: 1rem; background: var(--primary-50); border-radius: 12px; color: var(--primary-600);">
+                            <i class="ri-flag-heart-line" style="font-size: 2rem;"></i>
+                        </div>
+                        <div>
+                            <strong style="font-size: 1.75rem; display: block; line-height: 1;"
+                                th:text="${totalCampanias}">0</strong>
+                            <span class="text-sm text-slate-500">Causas Apoyadas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card"
+                    style="background: rgba(255,255,255,0.9); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.5);">
+                    <div class="flex items-center gap-4">
+                        <div
+                            style="padding: 1rem; background: var(--primary-50); border-radius: 12px; color: var(--primary-600);">
+                            <i class="ri-shield-star-line" style="font-size: 2rem;"></i>
+                        </div>
+                        <div>
+                            <strong style="font-size: 1.75rem; display: block; line-height: 1;">100%</strong>
+                            <span class="text-sm text-slate-500">Transparencia</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How it Works Section -->
+    <div class="container section" style="margin-top: 6rem; margin-bottom: 6rem;">
+        <div class="text-center mb-4">
+            <span class="badge neutral">Nuestro Proceso</span>
+            <h2 style="font-size: 2.5rem; margin-top: 1rem; color: var(--slate-900);">Tu ayuda en 3 pasos simples</h2>
+            <p style="max-width: 600px; margin: 1rem auto; color: var(--slate-500);">Hemos simplificado el proceso de
+                donacion para que puedas enfocarte en lo importante: ayudar.</p>
+        </div>
+
+        <div class="grid-3" style="gap: 2rem;">
+            <div class="card text-center" style="border: none; box-shadow: none; background: transparent;">
+                <div style="position: relative; margin-bottom: 2rem;">
+                    <div
+                        style="width: 80px; height: 80px; background: var(--primary-100); border-radius: 24px; display: flex; align-items: center; justify-content: center; color: var(--primary-600); margin: 0 auto; transform: rotate(-5deg);">
+                        <i class="ri-user-add-fill" style="font-size: 2rem;"></i>
+                    </div>
+                    <div
+                        style="position: absolute; top: -10px; right: 30%; background: var(--primary-600); color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;">
+                        1</div>
+                </div>
+                <h3 style="font-size: 1.5rem;">Registrate</h3>
+                <p>Crea tu cuenta de donante en menos de 1 minuto. Es seguro y rapido.</p>
+            </div>
+
+            <div class="card text-center" style="border: none; box-shadow: none; background: transparent;">
+                <div style="position: relative; margin-bottom: 2rem;">
+                    <div
+                        style="width: 80px; height: 80px; background: #dbeafe; border-radius: 24px; display: flex; align-items: center; justify-content: center; color: #2563eb; margin: 0 auto; transform: rotate(5deg);">
+                        <i class="ri-heart-pulse-fill" style="font-size: 2rem;"></i>
+                    </div>
+                    <div
+                        style="position: absolute; top: -10px; right: 30%; background: #2563eb; color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;">
+                        2</div>
+                </div>
+                <h3 style="font-size: 1.5rem;">Elige tu Causa</h3>
+                <p>Explora las campanas activas y selecciona aquella que resuene contigo.</p>
+            </div>
+
+            <div class="card text-center" style="border: none; box-shadow: none; background: transparent;">
+                <div style="position: relative; margin-bottom: 2rem;">
+                    <div
+                        style="width: 80px; height: 80px; background: #fce7f3; border-radius: 24px; display: flex; align-items: center; justify-content: center; color: #db2777; margin: 0 auto; transform: rotate(-5deg);">
+                        <i class="ri-checkbox-circle-fill" style="font-size: 2rem;"></i>
+                    </div>
+                    <div
+                        style="position: absolute; top: -10px; right: 30%; background: #db2777; color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;">
+                        3</div>
+                </div>
+                <h3 style="font-size: 1.5rem;">Haz el Impacto</h3>
+                <p>Realiza tu donacion y recibe actualizaciones sobre como se utiliza tu ayuda.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Campaigns Preview -->
+    <div class="section" style="background: var(--slate-50); padding: 5rem 0;">
+        <div class="container">
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <span class="badge warning" style="background: #fffbeb; color: #b45309;">Urgente</span>
+                    <h2 style="font-size: 2rem; margin-top: 0.5rem;">Campanas Destacadas</h2>
+                </div>
+                <a th:href="@{/campanias-public}" class="btn btn-outline" style="border-width: 2px;">Ver Todas <i
+                        class="ri-arrow-right-line"></i></a>
+            </div>
+
+            <!-- Enhanced Table as Card List -->
+            <div class="card" style="padding: 0; box-shadow: var(--shadow-md); border: none;">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead style="background: white;">
+                            <tr>
+                                <th style="padding-left: 2rem;">Iniciativa</th>
+                                <th>Estado</th>
+                                <th>Periodo</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="c : ${campanias}" style="transition: background 0.2s;">
+                                <td style="padding-left: 2rem;">
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            style="width: 48px; height: 48px; background: var(--primary-50); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--primary-600);">
+                                            <i class="ri-flag-line" style="font-size: 1.25rem;"></i>
+                                        </div>
+                                        <div>
+                                            <div th:text="${c.nombre}"
+                                                style="font-weight: 600; color: var(--slate-900); font-size: 1rem;">
+                                            </div>
+                                            <div class="text-sm text-slate-500">Campa Humanitaria</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge" th:classappend="${c.estado == 'Activa' ? 'success' : 'neutral'}"
+                                        th:text="${c.estado}"></span>
+                                </td>
+                                <td style="font-family: monospace; font-size: 0.9rem; color: var(--slate-600);">
+                                    <span th:text="${c.fechaInicio}"></span> <i class="ri-arrow-right-s-line"
+                                        style="vertical-align: middle;"></i> <span th:text="${c.fechaFin}"></span>
+                                </td>
+                                <td class="text-right" style="padding-right: 2rem;">
+                                    <a class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.85rem;"
+                                        th:href="@{/campanias-public/{id}(id=${c.idCampania})}">
+                                        Detalles <i class="ri-arrow-right-line" style="margin-left: 4px;"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Allies Section -->
+    <div class="section" style="background: var(--slate-900); color: white; padding: 4rem 0;">
+        <div class="container text-center">
+            <h2 style="color: white; margin-bottom: 2rem; opacity: 0.9;">Aliados Estrategicos</h2>
+            <div class="flex justify-between items-center"
+                style="opacity: 0.6; max-width: 900px; margin: 0 auto; flex-wrap: wrap; gap: 3rem; justify-content: center;">
+                <div style="font-size: 1.5rem; font-weight: 700;">UNICEF</div>
+                <div style="font-size: 1.5rem; font-weight: 700;">CRUZ ROJA</div>
+                <div style="font-size: 1.5rem; font-weight: 700;">CARITAS</div>
+                <div style="font-size: 1.5rem; font-weight: 700;">MSF</div>
+                <div style="font-size: 1.5rem; font-weight: 700;">OXFAM</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="container section" style="margin: 6rem auto;">
+        <h2 class="text-center mb-8">Voces que inspiran</h2>
+        <div class="grid-3">
+            <div class="card" style="border-top: 4px solid var(--primary-500);">
+                <div class="flex gap-1 mb-4" style="color: #f59e0b;">
+                    <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                        class="ri-star-fill"></i><i class="ri-star-fill"></i>
+                </div>
+                <p style="font-style: italic; margin-bottom: 1.5rem; color: var(--slate-600);">"Me encanta poder ver
+                    exactamente a donde va mi dinero. La transparencia de esta plataforma es unica."</p>
+                <div class="flex items-center gap-3">
+                    <div
+                        style="width: 40px; height: 40px; background: var(--slate-200); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="ri-user-line"></i></div>
+                    <div>
+                        <strong class="block text-sm">Maria Gonzalez</strong>
+                        <span class="text-xs text-slate-500">Donante Recurrente</span>
+                    </div>
+                </div>
+            </div>
+            <!-- More cards similar style -->
+            <div class="card" style="border-top: 4px solid var(--primary-500);">
+                <div class="flex gap-1 mb-4" style="color: #f59e0b;">
+                    <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                        class="ri-star-fill"></i><i class="ri-star-fill"></i>
+                </div>
+                <p style="font-style: italic; margin-bottom: 1.5rem; color: var(--slate-600);">"La facilidad para
+                    registrarme y comenzar a ayudar fue increible. Recomendado al 100%."</p>
+                <div class="flex items-center gap-3">
+                    <div
+                        style="width: 40px; height: 40px; background: var(--slate-200); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="ri-user-line"></i></div>
+                    <div>
+                        <strong class="block text-sm">Carlos Ruiz</strong>
+                        <span class="text-xs text-slate-500">Voluntario</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card" style="border-top: 4px solid var(--primary-500);">
+                <div class="flex gap-1 mb-4" style="color: #f59e0b;">
+                    <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                        class="ri-star-fill"></i><i class="ri-star-fill"></i>
+                </div>
+                <p style="font-style: italic; margin-bottom: 1.5rem; color: var(--slate-600);">"Una iniciativa necesaria
+                    que conecta eficientemente recursos con necesidades reales."</p>
+                <div class="flex items-center gap-3">
+                    <div
+                        style="width: 40px; height: 40px; background: var(--slate-200); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="ri-user-line"></i></div>
+                    <div>
+                        <strong class="block text-sm">Sofia Lee</strong>
+                        <span class="text-xs text-slate-500">Empresa Aliada</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer"
+        style="background: var(--slate-50); padding: 3rem 0; border-top: 1px solid var(--slate-200); text-align: center; color: var(--slate-500);">
+        <div class="container">
+            <div style="margin-bottom: 1.5rem;">
+                <i class="ri-heart-pulse-fill" style="font-size: 2rem; color: var(--primary-600);"></i>
+            </div>
+            <p style="
+            margin-bottom: 1rem;">Sistema de Gestion de Donaciones. <br>Conectando esperanza con accion.</p>
+            <div class="flex justify-center gap-4 text-lg">
+                <a href="#" class="hover:text-primary-600"><i class="ri-facebook-circle-fill"></i></a>
+                <a href="#" class="hover:text-primary-600"><i class="ri-twitter-fill"></i></a>
+                <a href="#" class="hover:text-primary-600"><i class="ri-instagram-fill"></i></a>
+            </div>
+            <p class="mt-4 text-xs"> 2024 Todos los derechos reservados.</p>
+        </div>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Dashboard - Sistema Donaciones</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="admin-layout">
+        <div th:replace="~{fragments :: adminSidebar}"></div>
+        <div class="admin-main">
+            <div th:replace="~{fragments :: adminTopbar}"></div>
+
+            <div class="admin-content">
+                <div class="flex justify-between items-center mb-4">
+                    <h2>Dashboard General</h2>
+                    <span class="text-sm text-slate-500"
+                        th:text="${#dates.format(#dates.createNow(), 'dd MMM yyyy')}"></span>
+                </div>
+
+                <div class="grid-3 mb-4">
+                    <div class="card flex items-center gap-4">
+                        <div
+                            style="width: 50px; height: 50px; background: var(--primary-100); color: var(--primary-600); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                            <i class="ri-user-heart-line" style="font-size: 1.5rem;"></i>
+                        </div>
+                        <div>
+                            <span class="text-sm text-slate-500">Total Donantes</span>
+                            <h3 style="font-size: 1.5rem;" th:text="${totalDonantes}">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="card flex items-center gap-4">
+                        <div
+                            style="width: 50px; height: 50px; background: #e0f2fe; color: #0284c7; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                            <i class="ri-flag-line" style="font-size: 1.5rem;"></i>
+                        </div>
+                        <div>
+                            <span class="text-sm text-slate-500">Campanas Activas</span>
+                            <h3 style="font-size: 1.5rem;" th:text="${totalCampanias}">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="card flex items-center gap-4">
+                        <div
+                            style="width: 50px; height: 50px; background: #fef3c7; color: #d97706; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                            <i class="ri-user-star-line" style="font-size: 1.5rem;"></i>
+                        </div>
+                        <div>
+                            <span class="text-sm text-slate-500">Donantes Activos</span>
+                            <h3 style="font-size: 1.5rem;" th:text="${donantesActivos}">0</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-3" style="grid-template-columns: 1fr 1fr;">
+                    <div class="card">
+                        <h3 class="mb-4">Estado de Donantes</h3>
+                        <div style="position: relative; height: 250px;">
+                            <canvas id="donantesChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3 class="mb-4">Campanas por Estado</h3>
+                        <div style="position: relative; height: 250px;">
+                            <canvas id="campaniasChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar Toggle Scipt -->
+    <script>
+        document.querySelector('.sidebar-toggle')?.addEventListener('click', () => {
+            document.querySelector('.sidebar').classList.toggle('open');
+        });
+    </script>
+
+    <script th:inline="javascript">
+        const donantesActivos = [[${ donantesActivos }]];
+        const donantesInactivos = [[${ donantesInactivos }]];
+
+        const labelsEstados = [[${ campaniasEstadosLabels }]];
+        const valoresEstados = [[${ campaniasEstadosValores }]];
+
+        // Global defaults for Chart.js
+        Chart.defaults.font.family = "'Inter', sans-serif";
+        Chart.defaults.color = '#64748b';
+
+        new Chart(document.getElementById('donantesChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Activos', 'Inactivos'],
+                datasets: [{
+                    data: [donantesActivos, donantesInactivos],
+                    backgroundColor: ['#10b981', '#e2e8f0'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { usePointStyle: true, padding: 20 } }
+                },
+                cutout: '70%'
+            }
+        });
+
+        new Chart(document.getElementById('campaniasChart'), {
+            type: 'bar',
+            data: {
+                labels: labelsEstados,
+                datasets: [{
+                    label: 'Campanas',
+                    data: valoresEstados,
+                    backgroundColor: '#059669',
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { precision: 0 },
+                        grid: { color: '#f1f5f9' },
+                        border: { display: false }
+                    },
+                    x: {
+                        grid: { display: false },
+                        border: { display: false }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

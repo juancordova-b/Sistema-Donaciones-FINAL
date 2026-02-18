@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Iniciativas Solidarias</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-900), var(--primary-700));
+            padding: 4rem 0;
+            color: white;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .campania-card {
+            display: flex;
+            flex-direction: column;
+            background: white;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: transform 0.2s;
+            height: 100%;
+        }
+
+        .campania-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-img {
+            height: 200px;
+            background: linear-gradient(120deg, var(--primary-100), var(--primary-200));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-400);
+            font-size: 3rem;
+            position: relative;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--slate-800);
+        }
+
+        .card-date {
+            font-size: 0.85rem;
+            color: var(--slate-500);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-desc {
+            color: var(--slate-600);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+            flex: 1;
+        }
+
+        .card-footer {
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid var(--slate-100);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div th:replace="~{fragments_public :: publicHeader}"></div>
+
+    <div class="page-header">
+        <div class="container">
+            <h1 style="color: white; font-size: 2.5rem; margin-bottom: 1rem;">Campanas Activas</h1>
+            <p style="color: var(--primary-200); font-size: 1.1rem; max-width: 600px; margin: 0 auto;">
+                Explora las iniciativas que estn cambiando vidas. Tu apoyo hace posible la esperanza.
+            </p>
+        </div>
+    </div>
+
+    <div class="container" style="margin-bottom: 4rem;">
+        <!-- Filter Section -->
+        <div class="card mb-4" style="border: none; box-shadow: var(--shadow-sm);">
+            <form th:action="@{/campanias-public}" method="get" class="flex flex-col md:flex-row gap-4">
+                <div style="flex: 1;">
+                    <label>Buscar</label>
+                    <div style="position: relative;">
+                        <i class="ri-search-line"
+                            style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--slate-400);"></i>
+                        <input type="text" name="q" th:value="${q}" placeholder="Nombre de la campana..."
+                            style="padding-left: 2.75rem;">
+                    </div>
+                </div>
+                <div style="width: 200px;">
+                    <label>Estado</label>
+                    <select name="estado" onchange="this.form.submit()">
+                        <option value="">Todos</option>
+                        <option value="Activa" th:selected="${estado == 'Activa'}">Activa</option>
+                        <option value="Finalizada" th:selected="${estado == 'Finalizada'}">Finalizada</option>
+                    </select>
+                </div>
+                <div style="display: flex; align-items: flex-end;">
+                    <a th:href="@{/campanias-public}" class="btn btn-secondary">Limpiar</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Campaigns Grid -->
+        <div class="grid-3" th:if="${!campanias.empty}">
+            <div th:each="c : ${campanias}" class="campania-card">
+                <div class="card-img">
+                    <i class="ri-image-line"></i>
+                    <!-- Placeholder badge -->
+                    <span class="badge" th:classappend="${c.estado == 'Activa' ? 'success' : 'neutral'}"
+                        style="position: absolute; top: 1rem; right: 1rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1);"
+                        th:text="${c.estado}"></span>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title" th:text="${c.nombre}">Titulo</h3>
+                    <div class="card-date">
+                        <i class="ri-calendar-event-line"></i>
+                        <span th:text="${c.fechaInicio} + ' - ' + ${c.fechaFin}">Fechas</span>
+                    </div>
+                    <!-- Truncate description safely -->
+                    <p class="card-desc"
+                        th:text="${c.descripcion != null ? (c.descripcion.length() > 100 ? c.descripcion.substring(0, 100) + '...' : c.descripcion) : 'Sin descripcion.'}">
+                    </p>
+
+                    <a th:href="@{/campanias-public/{id}(id=${c.idCampania})}"
+                        class="btn btn-primary w-full text-center">
+                        Ver Detalles <i class="ri-arrow-right-line"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${campanias.empty}" class="text-center py-8">
+            <div style="font-size: 4rem; color: var(--slate-200); margin-bottom: 1rem;"><i
+                    class="ri-search-eye-line"></i></div>
+            <p style="font-size: 1.25rem; color: var(--slate-500);">No se encontraron campanas con esos criterios.</p>
+            <a th:href="@{/campanias-public}" class="btn btn-primary mt-4">Ver todas</a>
+        </div>
+
+        <!-- Pagination -->
+        <div class="flex justify-center mt-4 gap-2" th:if="${totalPages > 1}">
+            <a th:each="i : ${#numbers.sequence(1, totalPages)}"
+                th:href="@{/campanias-public(page=${i}, q=${q}, estado=${estado})}" class="btn"
+                th:classappend="${page == i ? 'btn-primary' : 'btn-secondary'}" th:text="${i}">1</a>
+        </div>
+    </div>
+
+    <div class="footer text-center py-8 bg-slate-50 text-slate-500 border-t border-slate-200">
+        <div class="container">
+            <p> 2024 Sistema de Gestion de Donaciones. Juntos hacemos la diferencia.</p>
+        </div>
+    </div>
+
+</body>
+
+</html>

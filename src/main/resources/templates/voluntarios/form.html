@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Voluntario</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: header"></div>
+<div class="container">
+  <h2>Voluntario</h2>
+  <form th:action="@{/voluntarios}" th:object="${voluntario}" method="post">
+    <input type="hidden" th:field="*{idVoluntario}">
+
+    <label>Nombre</label>
+    <input type="text" th:field="*{nombre}" required>
+
+    <label>Telefono</label>
+    <input type="text" th:field="*{telefono}">
+
+    <label>Email</label>
+    <input type="email" th:field="*{email}">
+
+    <label>Fecha Ingreso</label>
+    <input type="date" th:field="*{fechaIngreso}">
+
+    <button type="submit">Guardar</button>
+    <a class="btn btn-secondary" th:href="@{/voluntarios}">Cancelar</a>
+  </form>
+</div>
+</body>
+</html>

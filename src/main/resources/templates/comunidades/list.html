@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Comunidades</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: header"></div>
+<div class="container">
+  <h2>Comunidades Vulnerables</h2>
+  <a class="btn" th:href="@{/comunidades/nuevo}">Nueva Comunidad</a>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Ubicacion</th>
+        <th>Pais</th>
+        <th>Beneficiarios</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="c : ${comunidades}">
+        <td th:text="${c.idComunidad}"></td>
+        <td th:text="${c.nombre}"></td>
+        <td th:text="${c.ubicacion}"></td>
+        <td th:text="${c.pais != null ? c.pais.nombre : ''}"></td>
+        <td th:text="${c.cantidadBeneficiarios}"></td>
+        <td class="actions">
+          <a class="btn" th:href="@{/comunidades/editar/{id}(id=${c.idComunidad})}">Editar</a>
+          <form th:action="@{/comunidades/eliminar/{id}(id=${c.idComunidad})}" method="post" style="display:inline">
+            <button type="submit" class="btn-secondary">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

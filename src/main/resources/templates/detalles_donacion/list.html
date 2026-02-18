@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Detalles Donacion</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: header"></div>
+<div class="container">
+  <h2>Detalles de Donacion</h2>
+  <a class="btn" th:href="@{/detalles-donacion/nuevo}">Nuevo Detalle</a>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Donacion</th>
+        <th>Recurso</th>
+        <th>Cantidad</th>
+        <th>Observaciones</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="d : ${detalles}">
+        <td th:text="${d.idDetalleDonacion}"></td>
+        <td th:text="${d.donacion != null ? d.donacion.idDonacion : ''}"></td>
+        <td th:text="${d.recurso != null ? d.recurso.nombre : ''}"></td>
+        <td th:text="${d.cantidad}"></td>
+        <td th:text="${d.observaciones}"></td>
+        <td class="actions">
+          <a class="btn" th:href="@{/detalles-donacion/editar/{id}(id=${d.idDetalleDonacion})}">Editar</a>
+          <form th:action="@{/detalles-donacion/eliminar/{id}(id=${d.idDetalleDonacion})}" method="post" style="display:inline">
+            <button type="submit" class="btn-secondary">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

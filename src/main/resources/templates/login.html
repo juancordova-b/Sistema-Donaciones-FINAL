@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Iniciar Sesion - Sistema Donaciones</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body style="background: white;">
+
+    <div class="auth-layout">
+        <!-- Left Side: Form -->
+        <div class="auth-content">
+            <div class="auth-card">
+                <div class="mb-4 text-center">
+                    <div
+                        style="width: 48px; height: 48px; background: var(--primary-100); border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; color: var(--primary-600); margin-bottom: 1rem;">
+                        <i class="ri-heart-pulse-fill" style="font-size: 1.5rem;"></i>
+                    </div>
+                    <h2 style="font-size: 1.75rem;">Bienvenido de nuevo</h2>
+                    <p>Ingresa tus credenciales para continuar</p>
+                </div>
+
+                <form th:action="@{/login}" method="post">
+                    <div class="form-group">
+                        <label>Usuario</label>
+                        <div style="position: relative;">
+                            <i class="ri-user-line"
+                                style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--slate-400);"></i>
+                            <input type="text" name="username" required placeholder="tucomounusuario"
+                                style="padding-left: 2.75rem;">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="flex justify-between">
+                            <label>Contrasena</label>
+                            <a href="#" style="font-size: 0.85rem; color: var(--primary-600);">Olvide mi contrasena</a>
+                        </div>
+                        <div style="position: relative;">
+                            <i class="ri-lock-2-line"
+                                style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--slate-400);"></i>
+                            <input type="password" name="password" required placeholder="********"
+                                style="padding-left: 2.75rem;">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-full" style="padding: 0.875rem;">
+                        Ingresar <i class="ri-arrow-right-line"></i>
+                    </button>
+                </form>
+
+                <div class="mt-4 text-center">
+                    <p>No tienes una cuenta? <a th:href="@{/register}"
+                            style="color: var(--primary-600); font-weight: 600;">Registrate aqui</a></p>
+                </div>
+
+                <div th:if="${param.error}" class="mt-4 p-3 rounded bg-red-50 text-red-600 text-sm text-center"
+                    style="background: #fef2f2; color: #b91c1c;">
+                    <i class="ri-error-warning-line"></i> Credenciales incorrectas. Intentalo de nuevo.
+                </div>
+                <div th:if="${param.logout}" class="mt-4 p-3 rounded bg-green-50 text-green-600 text-sm text-center"
+                    style="background: #f0fdf4; color: #15803d;">
+                    <i class="ri-checkbox-circle-line"></i> Has cerrado sesion correctamente.
+                </div>
+                <div th:if="${param.registro}" class="mt-4 p-3 rounded bg-green-50 text-green-600 text-sm text-center"
+                    style="background: #f0fdf4; color: #15803d;">
+                    <i class="ri-checkbox-circle-line"></i> Cuenta creada! Por favor inicia sesion.
+                </div>
+
+                <div class="mt-4 pt-4 border-t border-slate-100 text-center text-xs text-slate-400">
+                    <a th:href="@{/}" class="flex items-center justify-center gap-1 hover:text-slate-600">
+                        <i class="ri-arrow-left-line"></i> Volver al inicio
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Decorative -->
+        <div class="auth-side">
+            <div class="auth-quote text-center">
+                <div style="font-size: 4rem; opacity: 0.2; line-height: 1; margin-bottom: 1rem;">"</div>
+                <p style="color: white; font-size: 1.75rem; font-weight: 700; margin-bottom: 1rem;">
+                    La pequea ayuda de muchos <br>hace la gran diferencia.
+                </p>
+                <div style="width: 60px; height: 4px; background: rgba(255,255,255,0.3); margin: 0 auto;"></div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
